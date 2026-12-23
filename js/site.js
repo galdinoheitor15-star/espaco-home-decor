@@ -1,6 +1,7 @@
 import Lenis from '../vendor/lenis.mjs'
 import {Pano} from './pano.js'
 import {CAIXAS} from './caixas.js'
+import {aquece} from './aquece.js'
 import {ZAP,ABAS,INICIO,PECAS,ROLOS} from './dados.js'
 
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)]
@@ -64,7 +65,7 @@ $$('.ponto').forEach(p=>p.onclick=()=>mostraAba(p.dataset.aba))
 mostraAba('cortina');pedido();montaSala()
 mqCel.addEventListener('change',()=>{montaSala();fundoPadrao()})
 // as outras opções entram em cache quando o visitante chega perto do provador
-const adianta=()=>{const c=cam();ABAS.forEach(a=>a.ops.forEach(o=>{if(o.id==='nenhum')return;(a.id==='cortina'?['-esq','-dir']:['']).forEach(s=>{new Image().src=['assento','objeto'].includes(a.id)?`img/pecas/${o.id}.webp`:`img/sala/${c}-${a.id}-${o.id}${s}.webp`})}))}
+let adiantou='';const adianta=async()=>{const c=cam();if(adiantou===c)return;adiantou=c;for(const a of ABAS)for(const o of a.ops){if(o.id==='nenhum')continue;for(const s of a.id==='cortina'?['-esq','-dir']:[''])await new Promise(ok=>{const i=new Image;i.onload=i.onerror=ok;i.src=['assento','objeto'].includes(a.id)?`img/pecas/${o.id}.webp`:`img/sala/${c}-${a.id}-${o.id}${s}.webp`})}}
 
 /* cortina de abertura e de encerramento */
 const titulo=$('.titulo'),pano=calmo?null:new Pano($('#pano'),{abre:0,luz:.12}),fecha=$('.fecha'),pano2=new Pano($('#pano2'),{abre:calmo?0:1.3,luz:1})
@@ -143,11 +144,19 @@ if(calmo)pratos.at(-1).style.clipPath='none'
 else{
   const marca=n=>itens.forEach((l,k)=>l.classList.toggle('on',k===n));marca(0)
   const tl=gsap.timeline({scrollTrigger:{trigger:'.posta',start:'top top',end:'bottom bottom',scrub:.5,onUpdate:s=>marca(lim(Math.floor(s.progress*5.2),0,4))}})
-  pratos.forEach((i,k)=>{if(k)tl.fromTo(i,{clipPath:'circle(0% at 50% 50%)',scale:1.22},{clipPath:'circle(71% at 50% 50%)',scale:1,duration:.7,ease:'power2.inOut'},k-.35)});tl.to({},{duration:.5})
+  pratos.forEach((i,k)=>{if(k)tl.fromTo(i,{clipPath:'circle(.06% at 50% 50%)',scale:1.22},{clipPath:'circle(71% at 50% 50%)',scale:1,duration:.7,ease:'power2.inOut'},k-.35)});tl.to({},{duration:.5})
   gsap.fromTo('.prato',{rotation:-26},{rotation:0,ease:'none',scrollTrigger:{trigger:'.posta',start:'top bottom',end:'top top',scrub:true}})
   gsap.fromTo('.visita img',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.visita',start:'top bottom',end:'bottom top',scrub:true}})
   gsap.from('.rolo',{xPercent:k=>k%2?16:-16,opacity:0,duration:1.1,ease:'power3.out',stagger:.09,scrollTrigger:{trigger:'.rolos',start:'top 82%'},clearProps:'transform'})
   const n=$('.nota strong'),o={v:0};gsap.to(o,{v:4.8,duration:1.5,ease:'power3.out',scrollTrigger:{trigger:n,start:'top 85%'},onUpdate:()=>n.textContent=o.v.toFixed(1).replace('.',',')})
+}
+if(!calmo&&scrollY<9){
+  gsap.globalTimeline.pause()
+  aquece([$('.cab'),$('.pano-i'),$('.quadro'),$('.gaveta'),$('.fixo'),$('.rolo'),$('.mesa-ctrl'),$('.falam'),$('.visita')],c=>{
+    if(c.matches('.pano-i')){c.style.cssText='width:260px;list-style:none';$('.amb',c).style.setProperty('--r','40%');$('.pende',c).style.transform='rotate(1deg)'}
+    if(c.matches('.fixo'))[...c.querySelectorAll('.prato img')].forEach((x,k)=>x.style.clipPath=`circle(${70-k*12}% at 50% 50%)`)
+    if(c.matches('.rolo'))c.style.opacity=.9
+  }).finally(()=>gsap.globalTimeline.resume())
 }
 document.fonts?.ready.then(()=>ScrollTrigger.refresh())
 window.__pronto=true
