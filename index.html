@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Espaço Home Decor | Cortinas, tapetes e decoração na Imbiribeira, Recife</title>
+<meta name="description" content="Monte a sala, troque cortina, parede e tapete e veja as peças da Espaço Home Decor no ambiente. Loja na Av. Mascarenhas de Morais, 2777, Imbiribeira, Recife.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/lotus.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ysabeau-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="pular" href="#catalogo">Pular para o catálogo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a10"/><stop offset=".34" stop-color="#d9ae4d"/><stop offset=".5" stop-color="#f6e09a"/><stop offset=".64" stop-color="#c4922f"/><stop offset="1" stop-color="#7c4f0c"/></linearGradient>
+<symbol id="lotus" viewBox="0 0 288 194"><g fill="url(#ouro)" stroke="#fbeab4" stroke-width="2" stroke-linejoin="round">
+<path class="pt" d="M144 192C92 186 30 152 2 80 52 74 116 108 144 192Z"/><path class="pt" d="M144 192C196 186 258 152 286 80 236 74 172 108 144 192Z"/>
+<path class="pt" d="M144 192C88 158 54 96 56 31 112 54 148 116 144 192Z"/><path class="pt" d="M144 192C200 158 234 96 232 31 176 54 140 116 144 192Z"/>
+<path class="pt" d="M144 192C92 134 92 62 144 2 196 62 196 134 144 192Z"/></g></symbol>
+</defs></svg>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Espaço Home Decor, início"><svg aria-hidden="true"><use href="#lotus"/></svg><span><b>Espaço</b><i>HOME DECOR</i></span></a>
+  <nav aria-label="Principal"><a href="#provador">Provador</a><a href="#catalogo">Catálogo</a><a href="#sua-casa">Na sua casa</a><a href="#sob-medida">Sob medida</a><a href="#visita">Visita</a></nav>
+  <a class="bt ouro" data-zap="Olá! Vim pelo site e quero ajuda para decorar um ambiente.">WhatsApp</a>
+</header>
+
+<main>
+<section class="abre" id="inicio">
+  <div class="palco" id="provador">
+    <div class="cena">
+      <div class="sala" id="sala" role="img" aria-label="Sala simulada com cortina, parede, tapete, assento e peças escolhidas">
+        <div class="cam parede"></div>
+        <div class="cam tapete"></div>
+        <div class="cam cort esq"></div><div class="cam cort dir"></div>
+        <div class="peca planta"><i></i><img alt=""></div>
+        <div class="peca objeto"><i></i><img alt=""></div>
+        <div class="peca assento"><i></i><img alt=""></div>
+      </div>
+      <button class="ponto" data-aba="cortina" style="--x:41.5%;--y:33%;--mx:52%;--my:33%"><span>Cortina</span></button>
+      <button class="ponto" data-aba="parede" style="--x:58%;--y:24%;--mx:74%;--my:20%"><span>Parede</span></button>
+      <button class="ponto" data-aba="objeto" style="--x:81%;--y:29%;--mx:80%;--my:36%"><span>Peça</span></button>
+      <button class="ponto" data-aba="tapete" style="--x:26%;--y:88%;--mx:16%;--my:88%"><span>Tapete</span></button>
+      <p class="selo">Sala simulada. Só móveis e vasos são fotos da loja.</p>
+    </div>
+    <div class="mesa-ctrl">
+      <div class="abas" role="tablist" aria-label="O que trocar na sala"></div>
+      <div class="ops" role="tabpanel" id="ops" aria-live="polite"></div>
+      <a class="bt ouro" id="levar">Pedir esta sala</a>
+    </div>
+    <canvas class="pano" id="pano" aria-hidden="true"></canvas>
+    <div class="titulo">
+      <svg class="flor" viewBox="0 0 288 194" aria-hidden="true"><use href="#lotus"/></svg>
+      <h1>Veja como fica<br>antes de levar</h1>
+      <p>Cortinas, tapetes, móveis e objetos para a casa toda. Loja na Imbiribeira, Recife.</p>
+      <div class="acoes"><button class="bt ouro" id="abrir">Abrir a cortina</button><a class="bt vaz" href="#visita">Como chegar</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="varal" id="catalogo">
+  <div class="cab"><h2>Da prateleira<br>para o ambiente</h2><p>Dez peças fotografadas na loja. Toque em qualquer uma para ver só a peça ou ela no lugar.</p></div>
+  <div class="varao"><ul class="panos" id="panos"></ul></div>
+</section>
+
+<section class="casa" id="sua-casa">
+  <div class="txt"><h2>Agora na<br>sua casa</h2>
+    <p>Tire uma foto da sua sala, escolha uma peça e arraste até o lugar. A foto fica só no seu aparelho.</p>
+    <div class="acoes"><label class="bt ouro"><input type="file" accept="image/*" id="foto">Usar foto da minha sala</label><button class="bt vaz" id="baixar">Salvar imagem</button></div>
+    <div class="gaveta" id="gaveta" aria-label="Peças para colocar na foto"></div>
+  </div>
+  <div class="quadro"><div class="mural" id="mural"><img class="fundo" alt="Ambiente onde as peças são colocadas"></div>
+    <div class="regua" id="regua"><label for="tam">Tamanho</label><input type="range" id="tam" min="6" max="90" value="30"><button id="virar">Virar</button><button id="tirar">Tirar</button></div></div>
+</section>
+
+<section class="posta" id="mesa">
+  <div class="fixo">
+    <div class="prato"><img src="img/mesa/1.webp" alt="Sousplat de fibra sobre mesa de madeira" width="720" height="720" loading="lazy"><img src="img/mesa/2.webp" alt="Pratos brancos com coqueiro pintado" width="720" height="720" loading="lazy"><img src="img/mesa/3.webp" alt="Xícara sobre os pratos" width="720" height="720" loading="lazy"><img src="img/mesa/4.webp" alt="Taça verde de vidro trabalhado" width="720" height="720" loading="lazy"><img src="img/mesa/5.webp" alt="Gérberas vermelhas em vaso de vidro" width="720" height="720" loading="lazy"></div>
+    <div class="lado"><h2>Mesa posta,<br>camada por camada</h2>
+    <ol><li><b>Sousplat</b><span>A fibra marca o lugar</span></li><li><b>Pratos</b><span>Raso, sobremesa e a estampa por cima</span></li><li><b>Xícara</b><span>Para o café que estica a conversa</span></li><li><b>Taça</b><span>Um ponto de cor em vidro</span></li><li><b>Flores</b><span>Baixas, para todo mundo se ver</span></li></ol></div>
+  </div>
+</section>
+
+<section class="medida" id="sob-medida">
+  <div class="cab"><h2>Puxe o rolo</h2><p>Cortina e forração saem na medida do seu ambiente. Leve as medidas ou uma foto.</p></div>
+  <div class="rolos" id="rolos"></div>
+</section>
+
+<section class="falam">
+  <div class="nota"><strong>4,8</strong><span>no Google, com 25 avaliações</span></div>
+  <div class="frases">
+    <blockquote class="g"><p>Produtos maravilhosos e de boa qualidade, além do atendimento ser perfeito.</p><cite>Renata Célia</cite></blockquote>
+    <blockquote><p>Muita coisa boa, fui muito bem atendido por Raissa.</p><cite>Cleyton Sampaio Parente</cite></blockquote>
+    <blockquote><p>Atendimento excelente!</p><cite>Larissa Ferreira de Macedo</cite></blockquote>
+    <blockquote><p>Amo este lugar!</p><cite>Bruna Moura</cite></blockquote>
+  </div>
+</section>
+
+<section class="visita" id="visita">
+  <figure><img src="img/rolos/fachada.webp" alt="Letreiro da Espaço Home Decor na fachada da loja" width="720" height="1280" loading="lazy"></figure>
+  <div class="onde"><h2>Venha passar<br>a mão no tecido</h2>
+    <address>Av. Mal. Mascarenhas de Morais, 2777<br>Imbiribeira, Recife</address>
+    <dl><div><dt>Segunda a sexta</dt><dd>8h30 às 18h30</dd></div><div><dt>Sábado</dt><dd>9h às 17h30</dd></div><div><dt>Domingo</dt><dd>Fechada</dd></div></dl>
+    <div class="acoes"><a class="bt ouro" href="https://www.google.com/maps/dir/?api=1&amp;destination=Espa%C3%A7o+Home+Decor+Av.+Mal.+Mascarenhas+de+Morais+2777+Imbiribeira+Recife" target="_blank" rel="noopener">Traçar rota</a><a class="bt vaz" data-zap="Olá! Quero visitar a loja. Podem me ajudar?">Falar no WhatsApp</a></div>
+    <p class="ig">Novidades em <a href="https://www.instagram.com/espacohomedecor_recife/" target="_blank" rel="noopener">@espacohomedecor_recife</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="fecha">
+  <canvas id="pano2" aria-hidden="true"></canvas>
+  <div class="fim"><svg class="flor" viewBox="0 0 288 194" aria-hidden="true"><use href="#lotus"/></svg><b>Espaço</b><i>HOME DECOR</i><p>(81) 98199-1099 &nbsp;·&nbsp; (81) 3037-4496</p><a href="#inicio">Abrir de novo</a></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="js/site.js"></script>
+</body></html>

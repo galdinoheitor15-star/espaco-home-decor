@@ -1,0 +1,2 @@
+// gerado: posição (%) de cada camada na sala [esq, topo, larg, alt]
+export const CAIXAS={"pc": {"tapete-juta": [19.291, 74.573, 51.562, 25.427], "tapete-relevo": [6.37, 76.175, 75.661, 23.825], "tapete-cinza": [6.671, 76.496, 75.12, 23.504], "cortina-esq": [10.577, 8.547, 12.2, 64.85], "cortina-dir": [39.964, 8.547, 11.358, 64.85]}, "cel": {"tapete-juta": [3.526, 73.269, 96.474, 26.731], "tapete-relevo": [0.0, 74.808, 100.0, 25.192], "tapete-cinza": [0.0, 75.096, 100.0, 24.904], "cortina-esq": [0.0, 10.865, 11.004, 61.154], "cortina-dir": [38.141, 10.962, 16.88, 61.058]}}
